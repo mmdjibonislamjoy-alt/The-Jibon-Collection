@@ -18,6 +18,8 @@
       --white: #ffffff;
       --green: #16a34a;
       --whatsapp: #25D366;
+      --facebook: #1877F2;
+      --facebook-dark: #125ec4;
     }
 
     * {
@@ -137,7 +139,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 28px;
+      padding: 14px 24px;
       border-radius: 8px;
       font-size: 18px;
       font-weight: 700;
@@ -161,6 +163,16 @@
       background-color: var(--whatsapp);
       color: #ffffff;
       box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn-facebook {
+      background-color: var(--facebook);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(24, 119, 242, 0.35);
+    }
+
+    .btn-facebook:hover {
+      background-color: var(--facebook-dark);
     }
 
     /* Section Headings */
@@ -403,22 +415,41 @@
       margin-bottom: 8px;
     }
 
-    /* Floating WhatsApp */
-    .floating-wa {
+    /* Floating Contact Buttons */
+    .floating-contact {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--whatsapp);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .floating-btn {
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 50px;
       font-weight: 700;
       text-decoration: none;
       box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-      z-index: 999;
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 15px;
+      transition: transform 0.2s;
+    }
+
+    .floating-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .floating-wa {
+      background: var(--whatsapp);
+    }
+
+    .floating-fb {
+      background: var(--facebook);
     }
 
     /* Modal Popup */
@@ -467,6 +498,7 @@
       .hero-title { font-size: 24px; }
       .brand-name { font-size: 24px; }
       .img-wrapper { height: 250px; }
+      .btn { font-size: 16px; padding: 12px 18px; }
     }
   </style>
 </head>
@@ -485,18 +517,19 @@
         <div class="brand-name">The Jibon Collection</div>
       </div>
 
-      <h1 class="hero-title">প্রিয়জনকে চমকে দিন স্পেশাল লাভ পার্ল গিফট বক্স দিয়ে!</h1>
-      <p class="hero-subtitle">আকর্ষণীয় ডিজাইনের লাভ পার্ল নেকলেস গিফট বক্স ও সাথে থাকছে সুস্বাদু চকলেট বার। প্রতিটি বক্স মাত্র ৫২০ টাকা!</p>
+      <h1 class="hero-title">প্রিয়জনকে চমকে দিন স্পেশাল লাভ পার্ল গিফট বক্স দিয়ে!</h1>
+      <p class="hero-subtitle">আকর্ষণীয় ডিজাইনের লাভ পার্ল নেকলেস গিফট বক্স ও সাথে থাকছে সুস্বাদু চকলেট বার। প্রতিটি বক্স মাত্র ৫২০ টাকা!</p>
 
       <div class="badges">
         <span class="badge">✅ সারা বাংলাদেশ ফ্রি ডেলিভারি</span>
         <span class="badge">✅ কোনো অ্যাডভান্স পেমেন্ট নেই</span>
-        <span class="badge">✅ হাতে পেয়ে টাকা পরিশোধ</span>
+        <span class="badge">✅ হাতে পেয়ে টাকা পরিশোধ</span>
       </div>
 
       <div class="cta-group">
         <a href="#order-form" class="btn btn-primary">🛒 এখনই অর্ডার করুন</a>
-        <a href="https://wa.me/8801881404273?text=আসসালামু%20আলাইকুম,%20আমি%20লাভ%20পার্ল%20গিফট%20বক্স%20অর্ডার%20করতে%20চাই।" target="_blank" class="btn btn-whatsapp">💬 WhatsApp: 01881404273</a>
+        <a href="https://wa.me/8801881404273?text=আসসালামু%20আলাইকুম,%20আমি%20লাভ%20পার্ল%20গিফট%20বক্স%20অর্ডার%20করতে%20চাই।" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">💬 WhatsApp: 01881404273</a>
+        <a href="https://www.facebook.com/share/192yez7Uvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn btn-facebook">📘 Facebook / মেসেজ করুন</a>
       </div>
     </div>
   </header>
@@ -506,7 +539,7 @@
     <!-- Trust Features -->
     <div class="features-box">
       <div class="feature-item">
-        <h4>🎁 প্রিমিয়াম গিফট কম্বো</h4>
+        <h4>🎁 প্রিমিয়াম গিফট কম্বো</h4>
         <p>প্রতিটি লাভ পার্ল গিফট বক্সের সাথে ফ্রি চকলেট বার</p>
       </div>
       <div class="feature-item">
@@ -522,7 +555,7 @@
     <!-- Products Section -->
     <section class="section" id="products">
       <h2 class="section-title">আমাদের কালেকশনসমূহ</h2>
-      <p class="section-desc">আপনার পছন্দের ডিজাইনটি বেছে নিয়ে নিচের "অর্ডার করুন" বাটনে ক্লিক করুন (প্রতি পিস ৫২০ টাকা)</p>
+      <p class="section-desc">আপনার পছন্দের ডিজাইনটি বেছে নিয়ে নিচের "অর্ডার করুন" বাটনে ক্লিক করুন (প্রতি পিস ৫২০ টাকা)</p>
 
       <div class="product-grid" id="productGrid">
         <!-- Product 1 -->
@@ -692,7 +725,7 @@
     <!-- Order Form Section -->
     <section class="order-section" id="order-form">
       <h2 class="section-title">অর্ডার কনফার্ম করতে নিচের ফর্মটি পূরণ করুন</h2>
-      <p class="section-desc">কোনো অগ্রিম টাকা লাগবে না। পণ্য হাতে পেয়ে ডেলিভারিম্যানকে টাকা দিবেন।</p>
+      <p class="section-desc">কোনো অগ্রিম টাকা লাগবে না। পণ্য হাতে পেয়ে ডেলিভারিম্যানকে টাকা দিবেন।</p>
 
       <form id="checkoutForm">
         <div class="form-group">
@@ -756,26 +789,35 @@
       <h3>The Jibon Collection</h3>
       <p>সারা বাংলাদেশে ফ্রি হোম ডেলিভারি | এক টাকাও অ্যাডভান্স করা লাগবে না</p>
       <p style="margin-top: 8px; font-size: 18px; color: #fff;">📞 যোগাযোগ ও WhatsApp: <strong>01881404273</strong></p>
+      <p style="margin-top: 6px;">
+        <a href="https://www.facebook.com/share/192yez7Uvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; text-decoration: none; font-weight: 600;">📘 আমাদের Facebook পেজ ভিজিট করুন</a>
+      </p>
       <p style="margin-top: 16px; font-size: 13px; color: #9ca3af;">&copy; ২০২৬ The Jibon Collection. সর্বস্বত্ব সংরক্ষিত।</p>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/8801881404273?text=আসসালামু%20আলাইকুম,%20আমি%20লাভ%20পার্ল%20গিফট%20বক্স%20সম্পর্কে%20জানতে%20চাই।" target="_blank" class="floating-wa">
-    💬 WhatsApp করুন
-  </a>
+  <!-- Floating Contact Buttons -->
+  <div class="floating-contact">
+    <a href="https://wa.me/8801881404273?text=আসসালামু%20আলাইকুম,%20আমি%20লাভ%20পার্ল%20গিফট%20বক্স%20সম্পর্কে%20জানতে%20চাই।" target="_blank" rel="noopener noreferrer" class="floating-btn floating-wa">
+      💬 WhatsApp করুন
+    </a>
+    <a href="https://www.facebook.com/share/192yez7Uvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="floating-btn floating-fb">
+      📘 Facebook / মেসেজ
+    </a>
+  </div>
 
   <!-- Order Confirmation Modal -->
   <div class="modal-overlay" id="confirmModal">
     <div class="modal-box">
       <div class="check-icon">✓</div>
-      <h3 style="font-size: 24px; color: #111827; margin-bottom: 8px;">অর্ডারটি সফলভাবে গৃহীত হয়েছে!</h3>
+      <h3 style="font-size: 24px; color: #111827; margin-bottom: 8px;">অর্ডারটি সফলভাবে গৃহীত হয়েছে!</h3>
       <p style="color: #4b5563; margin-bottom: 16px;" id="modalDetails"></p>
       <p style="font-size: 14px; color: #16a34a; font-weight: 600; margin-bottom: 20px;">
-        দ্রুত ডেলিভারির জন্য নিচের বাটনে ক্লিক করে আপনার অর্ডারের তথ্য আমাদের WhatsApp-এ পাঠিয়ে দিন।
+        দ্রুত ডেলিভারির জন্য WhatsApp-এ অর্ডার পাঠান অথবা Facebook পেজে মেসেজ করে আপনার অর্ডারটি কনফার্ম করুন।
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
-        <a id="waConfirmLink" href="#" target="_blank" class="btn btn-whatsapp" style="width: 100%;">📲 WhatsApp-এ অর্ডার পাঠান</a>
+        <a id="waConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">📲 WhatsApp-এ অর্ডার পাঠান</a>
+        <a href="https://www.facebook.com/share/192yez7Uvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn btn-facebook" style="width: 100%;">📘 Facebook / মেসেজে অর্ডার পাঠান</a>
         <button onclick="closeModal()" style="padding: 10px; border: 1px solid #d1d5db; background: #f3f4f6; border-radius: 8px; cursor: pointer; font-weight: 600;">বন্ধ করুন</button>
       </div>
     </div>
@@ -811,7 +853,7 @@
       const qty = parseInt(document.getElementById('quantity').value) || 1;
       const total = qty * UNIT_PRICE;
 
-      const summaryText = `ধন্যবাদ ${name}! আপনার অর্ডারটি (${product} - ${qty} পিস, মোট ${total} টাকা) জমা হয়েছে।`;
+      const summaryText = `ধন্যবাদ ${name}! আপনার অর্ডারটি (${product} - ${qty} পিস, মোট ${total} টাকা) জমা হয়েছে।`;
       document.getElementById('modalDetails').innerText = summaryText;
 
       const waMessage = `*নতুন অর্ডার - The Jibon Collection*%0A` +
